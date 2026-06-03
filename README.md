@@ -7,8 +7,10 @@
 
 Cosmos is a free, open-source, Minecraft 1.12.2 Forge PvP Client aimed at the anarchy community. The client is no longer updated.
 
+[Source](https://github.com/momentumdevelopment/cosmos)
+
 ## Usage:
-- Download the .jar file from the [releases](https://github.com/momentumdevelopment/cosmos/releases/) tab
+- Download the .jar file from the [releases](https://github.com/Apichaid0nt/Client_RLCraft/releases) tab
 - Put the .jar in your "mods" folder (Create one if it does not exist)
     - Windows: Press `Windows + R` and type in `%appdata%` open the `.minecraft/mods` folder.
     - MacOS: Open Finder and open the `minecraft/mods` folder.
