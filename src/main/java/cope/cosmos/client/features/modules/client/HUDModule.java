@@ -602,7 +602,7 @@ public class HUDModule extends Module {
                         // render item
                         mc.getRenderItem().zLevel = 200;
                         mc.getRenderItem().renderItemAndEffectIntoGUI(armor, (resWidth / 2) + ((9 - armorOffset) * 16) - 78, resHeight - y - 55);
-                        mc.getRenderItem().renderItemOverlayIntoGUI(mc.fontRenderer, armor, (resWidth / 2) + ((9 - armorOffset) * 16) - 78, resHeight - y - 55, "");
+                        mc.getRenderItem().renderItemOverlayIntoGUI(mc.fontRenderer, armor, (resWidth / 2) + ((9 - armorOffset) * 16) - 78, resHeight - y - 70, "");
                         mc.getRenderItem().zLevel = 0;
 
                         // reset
@@ -616,30 +616,25 @@ public class HUDModule extends Module {
                 
              //View Inventory
                 if (inventory.getValue()) {
-                    int invWidth = 144; // ความกว้าง 9 ช่อง x 16 พิกเซล
-                    int invHeight = 48; // ความสูง 3 แถว x 16 พิกเซล
+                    int invWidth = 144;
+                    int invHeight = 48;
                     
-                    // คำนวณพิกัดมุมขวาล่าง ให้ลอยขึ้นมาเหนือแถบเกราะและ Hotbar
+                    // Hotbar
                     int invX = resWidth - invWidth - 4; 
                     int invY = resHeight - 110; 
 
-                    // 1. วาดกรอบพื้นหลังสีดำโปร่งแสง
                     net.minecraft.client.gui.Gui.drawRect(invX - 2, invY - 2, invX + invWidth + 2, invY + invHeight + 2, 0x60000000);
 
-                    // 2. เตรียม OpenGL สำหรับวาดไอเทม 2D
                     GlStateManager.pushMatrix();
                     RenderHelper.enableGUIStandardItemLighting();
 
-                    // 3. ลูปดึงของในกระเป๋า 27 ช่อง (Index 9-35 คือของที่ไม่ใช่ Hotbar)
                     for (int i = 0; i < 27; i++) {
                         ItemStack itemStack = mc.player.inventory.mainInventory.get(i + 9);
                         
                         if (!itemStack.isEmpty()) {
-                            // คำนวณพิกัดทีละช่อง
                             int offsetX = invX + (i % 9) * 16;
                             int offsetY = invY + (i / 9) * 16;
 
-                         // วาดไอเทมและตัวเลขจำนวน (Stack Size)
                             mc.getRenderItem().zLevel = 200.0F;
                             mc.getRenderItem().renderItemAndEffectIntoGUI(itemStack, offsetX, offsetY);
                             mc.getRenderItem().renderItemOverlayIntoGUI(mc.fontRenderer, itemStack, offsetX, offsetY, null);
@@ -648,7 +643,6 @@ public class HUDModule extends Module {
                         }
                     }
 
-                    // 4. ล้างค่า OpenGL คืน
                     RenderHelper.disableStandardItemLighting();
                     GlStateManager.popMatrix();
                 }

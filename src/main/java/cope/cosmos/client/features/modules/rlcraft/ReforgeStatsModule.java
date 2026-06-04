@@ -57,8 +57,8 @@ public class ReforgeStatsModule extends Module {
             GuiContainer gui = (GuiContainer) mc.currentScreen;
             String guiName = gui.getClass().getSimpleName();
             
-            boolean isQualityGUI = guiName.contains("Reforging"); // ของ Quality Tools
-            boolean isBaubleGUI = !isQualityGUI && guiName.toLowerCase().contains("reforge"); // ของ Bountiful Baubles
+            boolean isQualityGUI = guiName.contains("Reforging");
+            boolean isBaubleGUI = !isQualityGUI && guiName.toLowerCase().contains("reforge");
             
             if (isQualityGUI || isBaubleGUI) {
                 
@@ -101,11 +101,12 @@ public class ReforgeStatsModule extends Module {
                         
                         List<String> tooltip = stack.getTooltip(mc.player, ITooltipFlag.TooltipFlags.NORMAL);
                         
-                        if (showStats.getValue()) {
-                            mc.fontRenderer.drawStringWithShadow("Reforge Stats:", textX, textY - 12, 0xFFAAAAAA);
+                        // Only show "Reforge Stats:" header on Quality/Reforging GUI, not on Bauble GUI
+                        if (showStats.getValue() && isQualityGUI) {
+                            mc.fontRenderer.drawStringWithShadow("",textX, textY - 12, 0xFFAAAAAA);
                         }
                         
-                        boolean foundQuality = false;
+                        boolean foundQuality = false;	
                         String currentQuality = "";
                         boolean foundBaubleStat = false;
                         
@@ -151,15 +152,9 @@ public class ReforgeStatsModule extends Module {
                                     nameMatch = cleanLine.toLowerCase().contains(statName);
                                 }
 
+                                // Only check if target stat and value are matched — no tooltip rendering for Bauble GUI
                                 if (cleanLine.contains(expectedVal) && nameMatch) {
                                     foundBaubleStat = true;
-                                }
-
-                                if (cleanLine.contains("+") || cleanLine.contains("-")) {
-                                    if (showStats.getValue()) {
-                                        mc.fontRenderer.drawStringWithShadow(line, textX, textY, -1);
-                                        textY += mc.fontRenderer.FONT_HEIGHT + 2;
-                                    }
                                 }
                             }
                         }

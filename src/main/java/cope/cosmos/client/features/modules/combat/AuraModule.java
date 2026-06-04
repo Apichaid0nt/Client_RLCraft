@@ -36,6 +36,7 @@ import net.minecraft.util.EnumHand;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
+import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -159,8 +160,17 @@ public class AuraModule extends Module {
 
         attackTarget = getTarget();
 
-        if (attackTarget == null && weapon.getValue() == Weapon.NUNCHAKU) {
-            net.minecraft.client.settings.KeyBinding.setKeyBindState(mc.gameSettings.keyBindAttack.getKeyCode(), false);
+        // CUSTOM NUNCHAKU SILENT AIM LOGIC
+        if (weapon.getValue() == Weapon.NUNCHAKU) {
+            if (attackTarget == null) {
+                // Release the attack keybind if there is no valid target
+                net.minecraft.client.settings.KeyBinding.setKeyBindState(mc.gameSettings.keyBindAttack.getKeyCode(), false);
+            } else if (isHoldingWeapon()) {
+                // Force the client to believe the crosshair is directly on the target entity
+                mc.objectMouseOver = new RayTraceResult(attackTarget);
+                // Keep the attack keybind pressed to sustain the continuous Nunchaku spinning animation
+                net.minecraft.client.settings.KeyBinding.setKeyBindState(mc.gameSettings.keyBindAttack.getKeyCode(), true);
+            }
         }
 
         if (rotateTicks <= 0) {
